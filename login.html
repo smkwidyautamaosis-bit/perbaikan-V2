@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Absensi SMK Widya Utama</title>
+
+    <!-- PWA Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6A5AE0">
+    <link rel="apple-touch-icon" href="assets/img/logo.png"> <!-- Path diperbarui -->
+
+    <link rel="stylesheet" href="assets/css/style.css?v=20251025-localimg">
+    <link rel="icon" href="assets/img/logo.png" type="image/png"> <!-- Path diperbarui -->
+    <style>
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #6A5AE0;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Style untuk container tombol install */
+        #install-app-container {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="auth-layout">
+
+    <div id="loader-container" style="display: none; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh;">
+        <div class="loader"></div>
+        <p style="margin-top: 1rem; color: var(--text-light);">Memeriksa sesi...</p>
+    </div>
+
+    <div id="form-container" style="display: block;">
+        <div class="auth-card">
+            <div class="auth-logo-container">
+                <img src="assets/img/logo.png" alt="Logo SMK Widya Utama" class="auth-logo"> <!-- Path diperbarui -->
+            </div>
+
+            <div class="auth-header">
+                <h2>Selamat Datang</h2>
+                <p>Sistem Presensi Digital SMK Widya Utama</p>
+            </div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email-input">Email</label>
+                    <input type="email" id="email-input" placeholder="Masukkan Email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password-input">Password</label>
+                    <input type="password" id="password-input" placeholder="Masukkan Password" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+            </form>
+
+            <!-- TOMBOL INSTALL KUSTOM (AWALNYA TERSEMBUNYI) -->
+            <div id="install-app-container" style="display: none;">
+                <button id="install-app-button" class="btn btn-secondary" style="width: auto;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Install Aplikasi
+                </button>
+            </div>
+            <!-- AKHIR TOMBOL INSTALL KUSTOM -->
+        </div>
+    </div>
+
+
+    <div id="toast" class="toast"></div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- Aplikasi -->
+    <script src="assets/js/firebase.js?v=20251025-localimg"></script>
+    <script src="assets/js/location.js?v=20251025-localimg"></script>
+    <script src="assets/js/main.js?v=20251025-localimg"></script> <!-- Pastikan main.js yang terbaru dimuat -->
+    <script src="assets/js/login.js?v=20251025-localimg"></script>
+
+    <!-- PWA Service Worker Script -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

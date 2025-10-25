@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anda Offline - Absensi SMK Widya Utama</title>
+
+    <!-- PWA Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6A5AE0">
+    <link rel="apple-touch-icon" href="assets/img/logo.png"> <!-- Path diperbarui -->
+
+    <link rel="stylesheet" href="assets/css/style.css?v=20251025-localimg">
+    <link rel="icon" href="assets/img/logo.png" type="image/png"> <!-- Path diperbarui -->
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            background-color: var(--background-light);
+        }
+        .card {
+            max-width: 400px;
+            margin: 20px;
+        }
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <img src="assets/img/logo.png" alt="Logo SMK Widya Utama" class="logo"> <!-- Path diperbarui -->
+        <h1 style="font-size: 1.5rem; margin-bottom: 1rem;">Anda Sedang Offline</h1>
+        <p style="color: var(--text-light); margin-bottom: 2rem;">
+            Aplikasi ini membutuhkan koneksi internet untuk mengambil data terbaru.
+            Silakan periksa koneksi Anda dan coba lagi.
+        </p>
+        <button class="btn" onclick="window.location.href = '/index.html';">Coba Lagi</button> <!-- Mengarah ke index yang akan redirect -->
+    </div>
+
+    <!-- PWA Service Worker Script -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
